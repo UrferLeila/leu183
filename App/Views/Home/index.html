@@ -1,0 +1,16 @@
+Bienvenu sur la page index qui est inclue avec appcontroller
+
+<?php foreach ($friends as $friend): ?>
+<p>
+    <?= $friend['id] ?>
+</p>
+<p>
+    <?= $friend['firstname] ?>
+</p>
+<p>
+    <?= $friend['lastname] ?>
+</p>
+<?php endforeach; ?>
+<?php else: ?>
+<p>No friend</p>
+<?php endif; ?>
