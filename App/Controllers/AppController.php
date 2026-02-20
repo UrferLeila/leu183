@@ -5,7 +5,7 @@ namespace App\Controllers;
 class AppController
 {
     protected $routeParams;
-    protected $view; 
+    protected $view;
 
     public function __construct($urlParts)
     {
@@ -16,8 +16,8 @@ class AppController
 
     public function after()
     {
-        extract($this->view); 
-        
+        extract($this->view);
+
         $page = dirname(__DIR__) . '/Views/' . ucfirst($this->routeParams[0]) . '/' . lcfirst($this->routeParams[1]) . '.html';
         require_once(dirname(__DIR__) . '/Views/Layout/base.html');
     }
