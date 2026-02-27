@@ -19,6 +19,11 @@ class Friend
         return $friends;
     }
 
+    public static function add(array $friend): void
+    {
+        self::getDB()->query("INSERT INTO `Friend` (`firstname`, `lastname`) VALUES ('{$friend['firstname']}', '{$friend['lastname']}')");
+    }
+
     public static function find(int $id): array
     {
         $pdo = new PDO('mysql:host=db;port=3306;dbname=reactivations;charset=urf8', 'root', '123456', [
